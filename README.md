@@ -1,62 +1,39 @@
-# SWYNEX VLSI Internship – Task 1: Specify Logic
+# SWYNEX VLSI Internship — Task 1: Specify Logic
 
-This repository contains the logic specification and Python-based functional/data validation for the supplied synthetic practice dataset.
+## Objective
+Derive and document the Boolean behaviour represented by the supplied fictional practice dataset, produce the complete truth table, and provide reproducible validation evidence.
 
 ## Derived logic
+The inputs are reset, enable, input_a and input_b. The dataset-derived function is:
 
-The four binary inputs are `reset`, `enable`, `input_a` and `input_b`. The dataset-derived Boolean model is:
+`y = NOT(reset) AND enable AND input_a AND input_b`
 
-\[
-y = \overline{reset} \cdot enable \cdot input\_a \cdot input\_b
-\]
+The output is 1 only for reset=0, enable=1, input_a=1 and input_b=1. This is inferred from the supplied 16 practice rows, not from a separate design specification.
 
-The output is 1 only when reset = 0, enable = 1, input_a = 1 and input_b = 1.
+## Repository contents
+- `input/original/`: unchanged supplied CSV source files.
+- `input/synthetic/`: clearly labelled negative-test examples created for input validation.
+- `docs/`: logic specification, assumptions/decisions/limitations and validation report.
+- `src/validate_logic.py`: Python standard-library validator.
+- `output/truth-table.csv`: all 16 binary combinations.
+- `output/practice-data-results.csv`: comparison against all supplied practice outputs.
+- `output/validation-template-completed.csv`: completed three-case checklist evidence (normal, missing input, invalid value).
+- `output/synthetic-results.csv`, `validation-results.csv`, `validation-log.txt`: detailed and consolidated results.
 
-## Repository structure
-
-```text
-SWYNEX---TASK-1/
-├── input/
-│   ├── original/
-│   │   ├── data-dictionary.csv
-│   │   ├── practice-data.csv
-│   │   └── validation-template.csv
-│   └── synthetic/
-│       └── synthetic-invalid-cases.csv
-├── docs/
-│   ├── 01-logic-specification.md
-│   ├── 02-assumptions-decisions-limitations.md
-│   └── 03-validation-report.md
-├── output/
-│   ├── truth-table.csv
-│   ├── practice-data-results.csv
-│   ├── synthetic-results.csv
-│   ├── validation-results.csv
-│   └── validation-log.txt
-└── src/
-    └── validate_logic.py
-```
-
-## Run the validator
-
-Use Python 3 from the repository root:
+## Reproduce the results
+Requires Python 3; no third-party packages are needed. From the repository root run:
 
 ```bash
 python src/validate_logic.py
 ```
 
-The script uses only the Python standard library. It generates the truth table and validation outputs under `output/`.
+The script regenerates the files under `output/` and returns a non-zero exit code if any check fails.
 
-## Validation scope
+## Clock and reset assumptions
+The dataset has no clock field, clock edge or timing information. The model is therefore combinational. Reset is treated as active-high because every supplied row with reset=1 has output 0. The dataset does not establish synchronous versus asynchronous reset behaviour.
 
-- All 16 supplied practice records are checked against the derived Boolean expression.
-- Synthetic negative cases check missing and non-binary input handling.
-- Supplied practice data and synthetic negative tests are kept separate.
+## Validation result
+Latest independent run: 16/16 practice records passed, 3/3 synthetic invalid-input tests passed, and 3/3 checklist cases passed. See `output/validation-log.txt`. These are Python functional/data checks only, not Verilog simulation, synthesis, FPGA or hardware results.
 
-## Assumptions and limitations
-
-The reset is treated as active-high for this dataset-derived model. No clock signal is present in the supplied dataset, so the logic is treated as combinational. This Python validator is not Verilog RTL simulation, FPGA synthesis, or hardware testing. See the documents in `docs/` for details.
-
-## Source data
-
-The files in `input/original/` are preserved copies of the supplied CSV source files. The additional negative test cases in `input/synthetic/` are authored for validation and are not part of the original dataset.
+## Limitations
+The data is fictional practice data. The Boolean function is inferred from examples. No RTL, clocked state machine, physical timing, power or hardware behaviour is claimed. Original supplied CSV files are preserved separately from generated outputs.
