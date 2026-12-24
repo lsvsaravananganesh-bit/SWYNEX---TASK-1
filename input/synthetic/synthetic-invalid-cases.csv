@@ -1,0 +1,4 @@
+test_id,test_case,reset,enable,input_a,input_b,expected_validation
+S01,Missing input_b,0,1,1,,REJECT
+S02,Non-binary input_a,0,1,2,1,REJECT
+S03,Non-binary reset,3,1,1,1,REJECT
