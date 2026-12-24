@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input (T08),ACCEPT; y=1,ACCEPT; y=1,PASS,"practice-data-results.csv, case T08"
+T02,Missing input_b,REJECT missing input,REJECT,PASS,input_b: missing
+T03,Constraint violation: input_a=2,REJECT non-binary input,REJECT,PASS,input_a: non-binary value 2
