@@ -1,0 +1,4 @@
+test_id,test_case,expected_validation,observed_validation,pass_fail,evidence
+S01,Missing input_b,REJECT,REJECT,PASS,input_b is blank
+S02,Non-binary input_a,REJECT,REJECT,input_a=2 is outside {0\;1}
+S03,Non-binary reset,REJECT,REJECT,reset=3 is outside {0\;1}
