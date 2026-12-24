@@ -1,20 +1,20 @@
 test_id,test_type,expected,observed,pass_fail,evidence
-T01,supplied_practice,0,0,PASS,Boolean expression evaluated against supplied expected_output
-T02,supplied_practice,0,0,PASS,Boolean expression evaluated against supplied expected_output
-T03,supplied_practice,0,0,PASS,Boolean expression evaluated against supplied expected_output
-T04,supplied_practice,0,0,PASS,Boolean expression evaluated against supplied expected_output
-T05,supplied_practice,0,0,PASS,Boolean expression evaluated against supplied expected_output
-T06,supplied_practice,0,0,PASS,Boolean expression evaluated against supplied expected_output
-T07,supplied_practice,0,0,PASS,Boolean expression evaluated against supplied expected_output
-T08,supplied_practice,1,1,PASS,Boolean expression evaluated against supplied expected_output
-T09,supplied_practice,0,0,PASS,Boolean expression evaluated against supplied expected_output
-T10,supplied_practice,0,0,PASS,Boolean expression evaluated against supplied expected_output
-T11,supplied_practice,0,0,PASS,Boolean expression evaluated against supplied expected_output
-T12,supplied_practice,0,0,PASS,Boolean expression evaluated against supplied expected_output
-T13,supplied_practice,0,0,PASS,Boolean expression evaluated against supplied expected_output
-T14,supplied_practice,0,0,PASS,Boolean expression evaluated against supplied expected_output
-T15,supplied_practice,0,0,PASS,Boolean expression evaluated against supplied expected_output
-T16,supplied_practice,0,0,PASS,Boolean expression evaluated against supplied expected_output
-S01,synthetic_input_validation,REJECT,REJECT,PASS,input_b missing
-S02,synthetic_input_validation,REJECT,REJECT,PASS,input_a=2 is non-binary
-S03,synthetic_input_validation,REJECT,REJECT,PASS,reset=3 is non-binary
+T01,supplied_practice,0,0,PASS,Boolean model compared with supplied expected_output
+T02,supplied_practice,0,0,PASS,Boolean model compared with supplied expected_output
+T03,supplied_practice,0,0,PASS,Boolean model compared with supplied expected_output
+T04,supplied_practice,0,0,PASS,Boolean model compared with supplied expected_output
+T05,supplied_practice,0,0,PASS,Boolean model compared with supplied expected_output
+T06,supplied_practice,0,0,PASS,Boolean model compared with supplied expected_output
+T07,supplied_practice,0,0,PASS,Boolean model compared with supplied expected_output
+T08,supplied_practice,1,1,PASS,Boolean model compared with supplied expected_output
+T09,supplied_practice,0,0,PASS,Boolean model compared with supplied expected_output
+T10,supplied_practice,0,0,PASS,Boolean model compared with supplied expected_output
+T11,supplied_practice,0,0,PASS,Boolean model compared with supplied expected_output
+T12,supplied_practice,0,0,PASS,Boolean model compared with supplied expected_output
+T13,supplied_practice,0,0,PASS,Boolean model compared with supplied expected_output
+T14,supplied_practice,0,0,PASS,Boolean model compared with supplied expected_output
+T15,supplied_practice,0,0,PASS,Boolean model compared with supplied expected_output
+T16,supplied_practice,0,0,PASS,Boolean model compared with supplied expected_output
+S01,synthetic_input_validation,REJECT,REJECT,PASS,input_b: missing
+S02,synthetic_input_validation,REJECT,REJECT,PASS,input_a: non-binary value 2
+S03,synthetic_input_validation,REJECT,REJECT,PASS,reset: non-binary value 3
