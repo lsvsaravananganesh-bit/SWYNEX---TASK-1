@@ -1,41 +1,33 @@
-# 03 – Validation Report
+# 03 — Validation Report
 
-## 1. Purpose
-This report defines the checks used to validate the dataset-derived Boolean model and input-validation rules.
+## Purpose
+Validate the Boolean model inferred from the supplied practice data and check the documented binary-input constraints.
 
-## 2. Supplied practice dataset
+## Supplied practice data
 All 16 records in `input/original/practice-data.csv` are evaluated using:
+`y = (reset == 0) AND (enable == 1) AND (input_a == 1) AND (input_b == 1)`.
+Each calculated result is compared with the supplied `expected_output`.
 
-`y = (reset == 0) AND (enable == 1) AND (input_a == 1) AND (input_b == 1)`
+## Synthetic negative tests
+The separate synthetic file checks a missing input_b, a non-binary input_a=2 and a non-binary reset=3. Each must be rejected before logic evaluation.
 
-The calculated output is compared with the supplied `expected_output`.
+## Checklist validation cases
+`output/validation-template-completed.csv` records three explicit cases:
+1. Normal vector T08: expected ACCEPT and y=1.
+2. Missing input_b: expected REJECT.
+3. Constraint violation input_a=2: expected REJECT.
 
-## 3. Synthetic input-validation cases
-The separate synthetic dataset contains:
-- S01: missing input_b
-- S02: input_a = 2 (non-binary)
-- S03: reset = 3 (non-binary)
+Each row contains expected result, observed result, pass/fail and evidence. The original supplied `validation-template.csv` remains unchanged.
 
-Each is expected to be rejected before Boolean evaluation.
+## Reproducible execution
+From the repository root, run `python src/validate_logic.py` with Python 3. The script regenerates the truth table, all result CSVs and the validation log. It exits with status 1 if any check fails.
 
-## 4. Acceptance criteria
+## Latest independent run
+- Practice dataset: 16 passed, 0 failed.
+- Synthetic invalid-input tests: 3 passed, 0 failed.
+- Checklist cases: 3 passed, 0 failed.
 
-| Test group | Acceptance criterion |
-|---|---|
-| Practice data | Every calculated output equals supplied expected_output |
-| Missing input | Reject before Boolean evaluation |
-| Non-binary input | Reject before Boolean evaluation |
+See the generated CSVs and `output/validation-log.txt` for row-level evidence. This is Python functional/data validation only; it is not Verilog RTL simulation, synthesis, FPGA implementation or hardware testing.
 
-## 5. Reference results
-
-The checked-in CSVs contain deterministic reference results from evaluating the stated expression against the supplied 16 rows and applying the documented input-domain checks to the three synthetic cases. Run `python src/validate_logic.py` to independently regenerate the output files and validation log.
-
-## 6. Evidence files
-- `output/truth-table.csv`
-- `output/practice-data-results.csv`
-- `output/synthetic-results.csv`
-- `output/validation-results.csv`
-- `output/validation-log.txt`
-
-## 7. Scope limitation
-These are Python functional and input-data validation checks. They are not Verilog simulation results, RTL synthesis results, FPGA measurements, or physical hardware tests.
+## Assumptions and limitations
+The four inputs are binary. Reset is interpreted as active-high for this dataset-derived truth table. No clock or timing field is supplied, so no synchronous/asynchronous reset timing or sequential behaviour is inferred. The practice data is fictional.
