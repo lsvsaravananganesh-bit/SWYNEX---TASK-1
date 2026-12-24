@@ -1,0 +1,10 @@
+SWYNEX Task 1 reference validation results
+==========================================
+Practice records: 16
+Practice matches: 16
+Practice mismatches: 0
+Synthetic invalid-input cases: 3
+Synthetic cases expected to be rejected: 3
+Method: deterministic evaluation of the documented Boolean expression and binary-input validation rules.
+Reproducibility: run `python src/validate_logic.py` from the repository root to regenerate these outputs.
+Scope: Python functional/data validation; not RTL simulation or hardware testing.
