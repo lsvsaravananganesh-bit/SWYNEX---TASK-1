@@ -1,0 +1,35 @@
+SWYNEX Task 1 - Digital Controller
+EXPECTED SIMULATION RESULT (NOT AN ACTUAL SIMULATOR TRANSCRIPT)
+
+Boolean function:
+y = ~reset & enable & input_a & input_b
+
+Expected output for the 16 input combinations:
+case_id,reset,enable,input_a,input_b,y
+T01,0,0,0,0,0
+T02,0,0,0,1,0
+T03,0,0,1,0,0
+T04,0,0,1,1,0
+T05,0,1,0,0,0
+T06,0,1,0,1,0
+T07,0,1,1,0,0
+T08,0,1,1,1,1
+T09,1,0,0,0,0
+T10,1,0,0,1,0
+T11,1,0,1,0,0
+T12,1,0,1,1,0
+T13,1,1,0,0,0
+T14,1,1,0,1,0
+T15,1,1,1,0,0
+T16,1,1,1,1,0
+
+Expected testbench summary if RTL is simulated:
+Total test cases : 16
+Passed           : 16
+Failed           : 0
+FINAL RESULT     : ALL TESTS PASSED
+
+IMPORTANT:
+This is a reference expectation derived from the Boolean equation. It is not
+evidence of a completed Vivado/ModelSim simulation. Run the testbench in Vivado,
+check the actual console and waveform, and save those genuine results.
