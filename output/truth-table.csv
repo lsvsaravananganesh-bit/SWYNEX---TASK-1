@@ -1,4 +1,4 @@
-case_id,reset,enable,input_a,input_b,expected_output
+case_id,reset,enable,input_a,input_b,y
 T01,0,0,0,0,0
 T02,0,0,0,1,0
 T03,0,0,1,0,0
